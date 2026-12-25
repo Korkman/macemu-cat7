@@ -2,7 +2,7 @@ name: Sync with upstream
 
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "37 4 * * *"
   workflow_dispatch:
   push:
     branches: [sync]
@@ -21,7 +21,7 @@ jobs:
         with:
           ref: sync
           fetch-depth: 0
-      - name: Update master and appimage
+      - name: Update usb-passthrough and appimage
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

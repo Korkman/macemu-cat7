@@ -1,9 +1,10 @@
 #! /bin/bash
-# Updates "master" from upstream and rebuilds "appimage" from the branches in branches.txt.
+# Updates "usb-passthrough" from upstream and rebuilds "appimage" from the branches in branches.txt.
 # Runs in a clone with full history, whose remote "origin" is the fork. Pushes to origin, except with DRY_RUN=y.
 set -euo pipefail
 
-UPSTREAM="${UPSTREAM:-https://github.com/kanjitalk755/macemu}"
+UPSTREAM="${UPSTREAM:-https://github.com/cat7/macemu-cat7}"
+BASE="${BASE:-usb-passthrough}"
 LIST="$(dirname "$(readlink -f "$0")")/branches.txt"
 
 fail() {
@@ -19,14 +20,14 @@ mapfile -t BRANCHES < <(sed 's/[[:space:]]*$//' "$LIST" | grep -v '^#' | grep .)
 [ "${#BRANCHES[@]}" -gt 0 ] || fail "branches.txt is empty"
 
 git fetch --quiet --no-tags --prune origin '+refs/heads/*:refs/remotes/origin/*'
-git fetch --quiet --no-tags "$UPSTREAM" master
+git fetch --quiet --no-tags "$UPSTREAM" "$BASE"
 base=$(git rev-parse FETCH_HEAD)
 
-# master is a copy of upstream and is never rewritten
-git merge-base --is-ancestor origin/master "$base" || fail "master has commits which upstream does not have"
-if [ "$(git rev-parse origin/master)" != "$base" ]; then
-	push origin "$base:refs/heads/master"
-	echo "master: updated to $base"
+# this branch is a copy of upstream and is never rewritten
+git merge-base --is-ancestor "origin/$BASE" "$base" || fail "$BASE has commits which upstream does not have"
+if [ "$(git rev-parse "origin/$BASE")" != "$base" ]; then
+	push origin "$base:refs/heads/$BASE"
+	echo "$BASE: updated to $base"
 fi
 
 work=$(mktemp -d)
