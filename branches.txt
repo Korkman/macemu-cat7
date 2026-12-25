@@ -4,3 +4,4 @@ phantom-keys
 jit-preserve-r15
 lowmem-redirect
 own-settings
+bundled-keycodes
