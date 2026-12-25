@@ -57,17 +57,17 @@ prefs_desc platform_prefs_items[] = {
 
 // Standard file names and paths
 #ifdef SHEEPSHAVER
-static const char PREFS_FILE_NAME[] = "/.sheepshaver_prefs";
+static const char PREFS_FILE_NAME[] = "/.sheepshaver_cat7_prefs";
 static const char XDG_PREFS_FILE_NAME[] = "/prefs";
-static const char XPRAM_FILE_NAME[] = "/.sheepshaver_nvram";
+static const char XPRAM_FILE_NAME[] = "/.sheepshaver_cat7_nvram";
 static const char XDG_XPRAM_FILE_NAME[] = "/nvram";
-static const char XDG_CONFIG_SUBDIR[] = "/SheepShaver";
+static const char XDG_CONFIG_SUBDIR[] = "/SheepShaver-cat7";
 #else
-static const char PREFS_FILE_NAME[] = "/.basilisk_ii_prefs";
+static const char PREFS_FILE_NAME[] = "/.basilisk_ii_cat7_prefs";
 static const char XDG_PREFS_FILE_NAME[] = "/prefs";
-static const char XPRAM_FILE_NAME[] = "/.basilisk_ii_xpram";
+static const char XPRAM_FILE_NAME[] = "/.basilisk_ii_cat7_xpram";
 static const char XDG_XPRAM_FILE_NAME[] = "/xpram";
-static const char XDG_CONFIG_SUBDIR[] = "/BasiliskII";
+static const char XDG_CONFIG_SUBDIR[] = "/BasiliskII-cat7";
 #endif
 
 // Prefs file name and path
