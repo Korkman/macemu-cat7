@@ -1,4 +1,4 @@
-# Branches which are merged into "appimage", in this order.
+# Branches whose changes are added to "appimage" and "appimage-release", in this order.
 # Lines starting with # are ignored.
 phantom-keys
 jit-preserve-r15
